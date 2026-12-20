@@ -1,0 +1,130 @@
+version: "v0.4"
+
+project:
+  name: "Kourovka Notebook Problem 20.52 — the first missing conjugate deficiency is 262144"
+  description: >-
+    D. MacHale asked whether every positive multiple of 16 is the difference between the
+    order and the number of conjugacy classes of a finite nonabelian group of odd order.
+    The answer is no. We prove that no finite group of odd order has deficiency 262144
+    and construct witnesses for 16m whenever 0 < m < 16384. H. Jiao announced this
+    negative answer on 28 November 2026 using a computer-assisted argument with the
+    Feit–Thompson theorem and character theory. Our finite sieve proves solvability
+    for the bounded target using Sylow constraints and
+    counts commuting pairs and conjugacy classes directly. It uses neither
+    Feit–Thompson nor character theory.
+  authors:
+    - tonerio
+  responsible_maintainers:
+    - tonerio
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.GR]
+  msc2020: [20D10, 20E45, 20D60]
+
+sources:
+  - title: "The first missing conjugate deficiency of an odd-order group"
+    authors: ["H. Jiao"]
+    id: "https://github.com/MortisQAQ/kourovka-20-52"
+    type: paper
+    location: "28 November 2026, main result on deficiency 262144"
+    relationship: formalizes
+    note: >-
+      Jiao announced nonexistence at m = 16384 by a computer-assisted argument
+      using Feit–Thompson and character theory. We formalize the conclusion and use
+      ideas about sections and cyclic actions. Our finite sieve uses neither
+      Feit–Thompson nor character theory. It has different residual cases and takes
+      no group catalogue as a premise.
+    license: CC-BY-4.0
+    author_endorsement: not-contacted
+  - title: "Unsolved Problems in Group Theory. The Kourovka Notebook"
+    contributors:
+      - name: "D. MacHale"
+        role: problem-proposer
+      - name: "E. I. Khukhro"
+        role: editor
+      - name: "V. D. Mazurov"
+        role: editor
+    id: "https://arxiv.org/abs/1401.0300v50"
+    type: book
+    location: "Problem 20.52"
+    relationship: other
+    note: "Source of the question. The compared statement negates the full existential-realization claim."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Conjugate deficiency in finite groups"
+    authors: ["S. M. Buckley", "D. MacHale"]
+    id: "doi:10.33232/BIMS.0071.13.19"
+    type: paper
+    location: "Irish Mathematical Society Bulletin 71 (2013), 13–19, Problem 5"
+    relationship: background
+    note: "Reduction to powers of two via direct products with cyclic groups of odd order."
+    license: unknown
+    author_endorsement: not-contacted
+  - title: "Groups of Odd Order with Conjugate Deficiency 16m (Kourovka Notebook Problem 20.52)"
+    authors: ["A. Ferudun"]
+    id: "doi:10.5281/zenodo.23685552"
+    type: paper
+    location: "2026, Theorem 1.2 and Table 1"
+    relationship: formalizes
+    note: >-
+      The positive range follows from witnesses for powers of two through exponent 13
+      and closure under odd multiples. Lean verifies the group constructions and their
+      class counts. The entire search at higher exponents is outside the claim.
+    license: CC-BY-4.0
+    author_endorsement: not-contacted
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-11-27-000085"
+    relationship: independent
+    note: >-
+      Marcos Martín Salvador proved the odd levels and the levels with odd 2-adic
+      valuation. The cyclic actions overlap with the positive constructions here.
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-08-000062"
+    relationship: independent
+    note: "Ariel Ben Avi (arielbenavi) proved the family m = 2^(3^r - 1)."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/91804c04e56b45f7b1a8c398737b9df77a3118d8/FormalConjectures/Kourovka/20_52.lean"
+    relationship: builds-on
+    note: >-
+      The main theorem negates kourovka_20_52 verbatim. Only the statement was used.
+      The project has no dependency on formal-conjectures.
+
+status:
+  scope: >-
+    All three compared statements are proved. The least missing positive m is 16384.
+    The proof does not classify the missing levels above 16384.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: Kourovka2052.not_kourovka_20_52
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Kourovka2052.below_16384
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Kourovka2052.first_missing
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT", "Anthropic Claude"]
+      tool_setup: >-
+        Lean 4.36.0 and Mathlib with lake, leanchecker, and Comparator, plus external finite-group arithmetic calculations whose certificates are verified by Lean kernel reduction.
+  notes: >-
+    Developed under the author's direction using AI-assisted proof search, Lean 4
+    formalization, and documentation workflows, with every theorem and certificate
+    checked independently by the Lean 4 kernel, leanchecker, and Comparator.
+
+review:
+  status: self-assessed
+  notes: >-
+    Verified mechanically via lake build (-DwarningAsError=true), axiom audit, leanchecker, and multi-kernel Comparator alongside author inspection of the specification in Challenge.lean; not externally peer-reviewed.
